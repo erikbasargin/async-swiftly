@@ -79,7 +79,12 @@ jobs:
           persist-credentials: false
 
       - name: Install Muter
-        run: brew install muter-mutation-testing/formulae/muter
+        uses: jdx/mise-action@v5
+        with:
+          cache: false
+
+      - name: Show installed Muter version
+        run: mise exec -- muter --version
 
       - name: Build for mutation testing
         run: swift build --build-tests
@@ -91,7 +96,7 @@ jobs:
         run: |
           mkdir -p "$REPORT_DIR"
           set -o pipefail
-          muter run --skip-update-check --format plain \
+          mise exec -- muter run --skip-update-check --format plain \
             --output "$REPORT_DIR/muter-report.txt" 2>&1 | tee "$REPORT_DIR/muter.log"
           test -s "$REPORT_DIR/muter-report.txt"
 

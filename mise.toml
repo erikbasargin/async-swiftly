@@ -1,3 +1,6 @@
+[tools]
+"github:muter-mutation-testing/muter" = "17"
+
 [tasks.build]
 dir = "{{config_root}}"
 run = "swiftly run swift build"
