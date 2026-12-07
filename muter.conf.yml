@@ -1,7 +1,5 @@
 arguments:
   - test
-  - --skip
-  - CompileFailTests|TestAsyncWakeup|TestJobPriorityQueue|TestTaskGroupTests
 executable: /usr/bin/swift
 exclude:
   - Package.swift
