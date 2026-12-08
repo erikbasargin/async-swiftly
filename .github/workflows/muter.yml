@@ -90,15 +90,17 @@ jobs:
         run: swift build --build-tests
 
       - name: Run Muter
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           REPORT_DIR: ${{ runner.temp }}/muter-results
         run: |
           mkdir -p "$REPORT_DIR"
           set -o pipefail
-          mise exec -- muter run --skip-update-check --format plain \
+          # Give Muter a terminal so its progress is flushed while it runs.
+          /usr/bin/script -q /dev/null mise exec -- muter run --skip-update-check --format plain \
             --output "$REPORT_DIR/muter-report.txt" 2>&1 | tee "$REPORT_DIR/muter.log"
           test -s "$REPORT_DIR/muter-report.txt"
+          cat "$REPORT_DIR/muter-report.txt"
 
       - name: Upload report and logs
         if: always()
