@@ -60,7 +60,7 @@ jobs:
     name: ${{ matrix.platform }} Checks
     runs-on: xcode-27
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     timeout-minutes: 30
     strategy:
       fail-fast: false
