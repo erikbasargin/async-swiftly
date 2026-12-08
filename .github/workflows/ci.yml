@@ -70,8 +70,10 @@ jobs:
             destination: 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
           - platform: watchOS
             destination: 'platform=watchOS Simulator,name=Apple Watch SE 3 (40mm)'
-          - platform: tvOS
-            destination: 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation),OS=27.0'
+          # Re-enable after the xcode-27 runner image includes the runtime mount fix.
+          # https://github.com/actions/runner-images/pull/15416
+          # - platform: tvOS
+          #   destination: 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation),OS=27.0'
           - platform: visionOS
             destination: 'platform=visionOS Simulator,name=Apple Vision Pro,OS=27.0'
     steps:
