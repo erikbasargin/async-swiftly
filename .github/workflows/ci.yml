@@ -67,7 +67,7 @@ jobs:
       matrix:
         include:
           - platform: iOS
-            destination: 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
+            destination: 'platform=iOS Simulator,name=iPhone 17'
           - platform: watchOS
             destination: 'platform=watchOS Simulator,name=Apple Watch SE 3 (40mm)'
           # Re-enable after the xcode-27 runner image includes the runtime mount fix.
