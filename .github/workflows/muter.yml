@@ -87,7 +87,7 @@ jobs:
         run: mise exec -- muter --version
 
       - name: Build for mutation testing
-        run: swift build --build-tests
+        run: scripts/muter-swift build --build-tests
 
       - name: Run Muter
         timeout-minutes: 20
@@ -96,6 +96,7 @@ jobs:
         run: |
           mkdir -p "$REPORT_DIR"
           set -o pipefail
+          export PATH="$GITHUB_WORKSPACE/scripts:$PATH"
           # Give Muter a terminal so its progress is flushed while it runs.
           /usr/bin/script -q /dev/null mise exec -- muter run --skip-update-check --format plain \
             --output "$REPORT_DIR/muter-report.txt" 2>&1 | tee "$REPORT_DIR/muter.log"
