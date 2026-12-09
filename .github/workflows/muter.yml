@@ -87,7 +87,7 @@ jobs:
         run: mise exec -- muter --version
 
       - name: Build for mutation testing
-        run: scripts/muter-swift build --build-tests
+        run: scripts/muter-swift.sh build --build-tests
 
       - name: Run Muter
         timeout-minutes: 20

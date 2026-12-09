@@ -1,7 +1,7 @@
 arguments:
   - test
 buildSystem: swift
-executable: muter-swift
+executable: muter-swift.sh
 exclude:
   - Package.swift
 excludeCalls: []
