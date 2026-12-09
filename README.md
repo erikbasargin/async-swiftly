@@ -63,6 +63,9 @@ mise run stress
 Set `STRESS_REPETITIONS` to change the default of 10,000 repetitions, or pass
 `--skip-build` to reuse an existing Xcode test build.
 
+Run mutation tests with `mise run muter`. This configures SwiftPM to produce
+the coverage layout Muter 17 expects.
+
 ## License
 
 Async Swiftly is available under the [MIT license](LICENSE).

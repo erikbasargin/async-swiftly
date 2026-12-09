@@ -12,7 +12,7 @@ run = "swiftly run swift test"
 [tasks.muter]
 description = "Run Muter"
 dir = "{{config_root}}"
-run = "muter run --skip-update-check"
+run = 'PATH="$PWD/scripts:$PATH" muter run --skip-update-check'
 
 [tasks.lint]
 description = "Run all linters"
