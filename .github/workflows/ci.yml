@@ -9,6 +9,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   soundness:
     name: Soundness
@@ -56,8 +60,25 @@ jobs:
           disable_search: true
           fail_ci_if_error: true
 
+  extended_ci:
+    name: Approve extended CI
+    if: github.event_name == 'pull_request'
+    needs: [soundness, macos_checks, linux_checks]
+    environment: extended-ci
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo 'Extended CI approved.'
+
+  muter:
+    name: Muter
+    needs: extended_ci
+    uses: ./.github/workflows/muter.yml
+
   simulator_checks:
     name: ${{ matrix.platform }} Checks
+    needs: extended_ci
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.extended_ci.result == 'success') }}
     runs-on: xcode-27
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -119,6 +140,8 @@ jobs:
 
   stress_testing:
     name: Stress Testing
+    needs: extended_ci
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.extended_ci.result == 'success') }}
     runs-on: xcode-27
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
@@ -159,6 +182,8 @@ jobs:
 
   windows_checks:
     name: Windows Checks
+    needs: extended_ci
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.extended_ci.result == 'success') }}
     uses: swiftlang/github-workflows/.github/workflows/swift_package_test.yml@0.0.16
     with:
       enable_linux_checks: false
